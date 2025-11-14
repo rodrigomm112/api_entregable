@@ -1,0 +1,34 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - KEYNUA_API_KEY=UACjK2vE3S3Q4IukH8yYchJrpyENDf1gH0PMWe00
+      - KEYNUA_AUTH_TOKEN=ODU0MzEzMjYtNDY3Yy00MzY3LWEwZDEtZjI4YzkxZTgwYjRlOmVlMjQyZjliYzczODQ2YzQ5MWY4YmM0MGE5MTIyMDYxOmMxOWMwNDFkNGJlNTUyNWRiMzEzYjVjMjUyYmE5MGZmNTk3MjQxODBlNjhiYmYzOWRiZjY2YzQ0NDkxY2FkOTE
+      - KEYNUA_API_URL=https://api.stg.keynua.com
+      - CORS_ORIGIN=http://localhost:3000
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    networks:
+      - keynua-network
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://backend:3001
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+    networks:
+      - keynua-network
+
+networks:
+  keynua-network:
+    driver: bridge
